@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_automix_session">DJ-сессия</string>
+    <string name="settings_automix_session_detail">Переходы могут начинаться на музыкальном разделе до конца трека. Выключи, чтобы сохранять больше от каждой песни.</string>
+    <string name="settings_automix_segue">Плановые переходы</string>
+    <string name="settings_automix_segue_detail">Новый способ выбирать и воспроизводить переходы, с более строгими лимитами: пара может остаться без микса. Выключи, чтобы вернуться к прежнему.</string>
+</resources>

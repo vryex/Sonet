@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stories_cover_absent">Bu şarkı için video bulunamadı.</string>
+    <string name="stories_cover_unconfirmed">Video olup olmadığı kontrol edilemedi. Daha sonra tekrar dene.</string>
+</resources>

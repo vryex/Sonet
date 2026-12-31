@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_automix_session">DJ 模式</string>
+    <string name="settings_automix_session_detail">让过渡在歌曲结束前的音乐段落开始。关闭可保留每首歌更多内容。</string>
+    <string name="settings_automix_segue">计划式过渡</string>
+    <string name="settings_automix_segue_detail">一种选择和播放过渡的新方式，限制更严格：一对歌曲可能不混合。关闭可回到之前的方式。</string>
+</resources>

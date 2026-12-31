@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stories_cover_absent">Nessun video trovato per questo brano.</string>
+    <string name="stories_cover_unconfirmed">Impossibile verificare la disponibilità del video. Riprova più tardi.</string>
+</resources>

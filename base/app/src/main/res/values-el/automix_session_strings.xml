@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_automix_session">Συνεδρία DJ</string>
+    <string name="settings_automix_session_detail">Άφησε τις μεταβάσεις να ξεκινούν σε ένα μουσικό τμήμα πριν το τέλος. Απενεργοποίησέ το για να κρατάς περισσότερο από κάθε τραγούδι.</string>
+    <string name="settings_automix_segue">Προγραμματισμένες μεταβάσεις</string>
+    <string name="settings_automix_segue_detail">Ένας νέος τρόπος επιλογής και αναπαραγωγής μεταβάσεων, με αυστηρότερα όρια: ένα ζευγάρι μπορεί να μείνει αμίξαριστο. Απενεργοποίησέ το για να γυρίσεις στον προηγούμενο.</string>
+</resources>

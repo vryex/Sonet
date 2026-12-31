@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_automix_session">Sessão DJ</string>
+    <string name="settings_automix_session_detail">Deixa as transições começarem numa secção musical antes do fim. Desliga para manter mais de cada música.</string>
+    <string name="settings_automix_segue">Transições planeadas</string>
+    <string name="settings_automix_segue_detail">Uma nova forma de escolher e reproduzir transições, com limites mais rígidos: um par pode ficar sem mistura. Desliga para voltar à anterior.</string>
+</resources>

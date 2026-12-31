@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sonet Pruebas: el logo rosa de siempre, sin tocar su forma, con una
+     insignia blanca abajo a la derecha pa distinguirla en el launcher. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_launcher_foreground" />
+    <item
+        android:width="30dp"
+        android:height="30dp"
+        android:gravity="bottom|end"
+        android:bottom="10dp"
+        android:end="10dp">
+        <shape android:shape="oval">
+            <solid android:color="#FFFFFF" />
+            <stroke android:width="3dp" android:color="#F8027D" />
+        </shape>
+    </item>
+    <item
+        android:width="12dp"
+        android:height="12dp"
+        android:gravity="bottom|end"
+        android:bottom="19dp"
+        android:end="19dp">
+        <shape android:shape="oval">
+            <solid android:color="#F8027D" />
+        </shape>
+    </item>
+</layer-list>

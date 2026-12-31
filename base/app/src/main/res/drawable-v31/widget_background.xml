@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Widget Sonet: radio de esquinas del sistema, parejo en las 4 esquinas. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#F20A0A0A" />
+    <corners android:radius="@android:dimen/system_app_widget_background_radius" />
+</shape>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stories_cover_absent">Nenhum vídeo encontrado para esta música.</string>
+    <string name="stories_cover_unconfirmed">Não foi possível verificar se há vídeo. Tente novamente mais tarde.</string>
+</resources>

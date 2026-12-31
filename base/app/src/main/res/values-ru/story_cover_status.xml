@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stories_cover_absent">Для этой песни видео не найдено.</string>
+    <string name="stories_cover_unconfirmed">Не удалось проверить наличие видео. Повторите попытку позже.</string>
+</resources>

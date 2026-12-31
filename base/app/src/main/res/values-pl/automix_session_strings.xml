@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_automix_session">Sesja DJ</string>
+    <string name="settings_automix_session_detail">Pozwól, by przejścia zaczynały się w sekcji muzycznej przed końcem. Wyłącz, aby zachować więcej każdego utworu.</string>
+    <string name="settings_automix_segue">Planowane przejścia</string>
+    <string name="settings_automix_segue_detail">Nowy sposób wybierania i odtwarzania przejść, z surowszymi limitami: para może pozostać niezmiksowana. Wyłącz, aby wrócić do poprzedniego.</string>
+</resources>

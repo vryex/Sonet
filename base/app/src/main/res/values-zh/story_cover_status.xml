@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stories_cover_absent">未找到这首歌的视频。</string>
+    <string name="stories_cover_unconfirmed">无法确认是否有视频，请稍后重试。</string>
+</resources>

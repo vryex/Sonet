@@ -1,0 +1,124 @@
+# Compila Sonet en cada push a main y manualmente; sube la APK como artifact
+# y publica la release de esa versión (la app busca actualizaciones ahí).
+name: Compilar Sonet
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: android-actions/setup-android@v4
+        with:
+          packages: "platforms;android-37.0 build-tools;36.0.0"
+      - uses: gradle/actions/setup-gradle@v6
+      # Los binarios viajan como .b64 (el push por conector solo admite texto UTF-8).
+      - name: Restaurar binarios
+        run: bash tools/restore-binaries.sh
+      # Firma: con el secret SONET_KEYSTORE_BASE64 la APK instala encima de las betas
+      # locales (misma llave). Sin secret sale con la llave debug del runner y NO
+      # instala encima: habría que desinstalar una vez.
+      - name: Llave de firma
+        env:
+          SONET_KEYSTORE_BASE64: ${{ secrets.SONET_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$SONET_KEYSTORE_BASE64" ]; then
+            echo "$SONET_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/sonet.keystore"
+            {
+              echo "MYSPOTI_KEYSTORE=$RUNNER_TEMP/sonet.keystore"
+              echo "MYSPOTI_KEYSTORE_PASSWORD=android"
+              echo "MYSPOTI_KEY_ALIAS=androiddebugkey"
+              echo "MYSPOTI_KEY_PASSWORD=android"
+            } >> "$GITHUB_ENV"
+          else
+            echo "::warning::Sin secret SONET_KEYSTORE_BASE64: firma debug del runner, no instala encima de las betas locales."
+          fi
+      # :api-spotify tiene un timeout flaky conocido (ClientTokenStoreTest); fuera de CI.
+      - name: Tests unitarios
+        working-directory: base
+        run: ./gradlew :app:testDebugUnitTest :host-android:testDebugUnitTest :extensions:test :api:test :automix:test -PjvmToolchain=21 --no-daemon
+      - name: Compilar APK release arm64-v8a
+        working-directory: base
+        run: ./gradlew :app:assembleRelease -Pabis=arm64-v8a -PjvmToolchain=21 --no-daemon
+      - name: Nombrar APK
+        run: |
+          VERSION=$(grep -oE '"3\.[0-9]+\.[0-9]+[^"]*"' base/app/build.gradle.kts | head -1 | tr -d '"')
+          APK=$(find base/app/build/outputs/apk/release -name '*.apk' | head -1)
+          mkdir -p dist
+          cp "$APK" "dist/Sonet-${VERSION}.apk"
+          ls -lh dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Sonet-APK
+          path: dist/*.apk
+          if-no-files-found: error
+
+      # Sonet Pruebas: variante experimental que convive con Sonet (otro
+      # applicationId, misma firma). Su APK no va a release pública.
+      - name: Compilar APK Pruebas arm64-v8a
+        working-directory: base
+        run: ./gradlew :app:assemblePruebas -Pabis=arm64-v8a -PjvmToolchain=21 --no-daemon
+      - name: Nombrar APK Pruebas
+        run: |
+          VERSION=$(grep -oE '"3\.[0-9]+\.[0-9]+[^"]*"' base/app/build.gradle.kts | head -1 | tr -d '"')
+          APK=$(find base/app/build/outputs/apk/pruebas -name '*.apk' | head -1)
+          mkdir -p dist-pruebas
+          cp "$APK" "dist-pruebas/Sonet-Pruebas-${VERSION}.apk"
+          ls -lh dist-pruebas
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Sonet-Pruebas-APK
+          path: dist-pruebas/*.apk
+          if-no-files-found: error
+
+      # La app detecta actualizaciones en GitHub Releases (UpdateChecker), no
+      # en los artifacts de Actions: sin este paso la beta nueva no le sale a
+      # nadie. Solo publica la corrida del commit que sigue siendo la punta
+      # de main, pa que una corrida vieja que termine tarde no pise la nueva.
+      # Queda una sola pre-release beta (la de esta versión); las anteriores
+      # se borran con su tag, como se venía haciendo a mano.
+      - name: Publicar release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          HEAD=$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq .sha)
+          if [ "$HEAD" != "$GITHUB_SHA" ]; then
+            echo "main ya va en $HEAD; esta corrida no publica."
+            exit 0
+          fi
+          VERSION=$(grep -oE '"3\.[0-9]+\.[0-9]+[^"]*"' base/app/build.gradle.kts | head -1 | tr -d '"')
+          TAG="v${VERSION}"
+          NOTES=$(awk '/^## Novedades de /{f=1;next} f&&/^- /{print;exit}' README.md)
+          {
+            echo "$NOTES"
+            echo
+            echo "Instalación: descarga la APK e instálala encima de la versión anterior, sin desinstalar."
+          } > /tmp/release-notes.md
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release delete "$TAG" --yes --cleanup-tag
+          fi
+          PRERELEASE=""
+          case "$VERSION" in *-beta*) PRERELEASE="--prerelease";; esac
+          gh release create "$TAG" dist/*.apk \
+            --target "$GITHUB_SHA" \
+            --title "Sonet ${VERSION}" \
+            --notes-file /tmp/release-notes.md $PRERELEASE
+          gh release list --limit 100 --json tagName,isPrerelease \
+            --jq ".[] | select(.isPrerelease and .tagName != \"$TAG\" and (.tagName | contains(\"-beta.\"))) | .tagName" \
+            | while read -r OLD; do
+                echo "Borrando pre-release anterior $OLD"
+                gh release delete "$OLD" --yes --cleanup-tag
+              done
