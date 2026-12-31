@@ -5,11 +5,10 @@
 Reproductor de música para Android con tu cuenta de Spotify: sin anuncios,
 saltos ilimitados y descargas para escuchar sin conexión.
 
-**Versión 3.0.0 · Código 30100** · Última actualización: 31 de diciembre de 2026
+**Versión 3.0.1 · Código 30101** · Última actualización: 31 de diciembre de 2026
 
 ## Novedades
 
-- Corrección de UI.
 - Corrección de bugs.
 
 ## Captura
