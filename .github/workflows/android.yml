@@ -45,16 +45,31 @@ jobs:
           else
             echo "::warning::Sin secret SONET_KEYSTORE_BASE64: firma debug del runner, no instala encima de las betas locales."
           fi
+      # Versión de toda la corrida: nombre y código salen del MISMO
+      # base/app/build.gradle.kts que nombra la APK, sin una copia aparte.
+      # Pasarla al build evita que assembleRelease quede en beta=true, que
+      # dejaría el CLI activo, sin strip de logs y sin la guarda de llave.
+      # Pruebas NO la recibe a propósito: queda en beta=true pa conservar
+      # sus logs de depuración (su CLI ya va forzado en el build type).
+      - name: Versión de la app
+        run: |
+          VERSION=$(grep -oE '"3\.[0-9]+\.[0-9]+[^"]*"' base/app/build.gradle.kts | head -1 | tr -d '"')
+          CODE=$(grep -E 'appVersionCode.*toIntOrNull' base/app/build.gradle.kts | grep -oE '[0-9]{4,}' | head -1)
+          if [ -z "$VERSION" ] || [ -z "$CODE" ]; then
+            echo "::error::No pude derivar versión/código de base/app/build.gradle.kts"; exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "CODE=$CODE" >> "$GITHUB_ENV"
+          echo "Versión $VERSION · código $CODE"
       # :api-spotify tiene un timeout flaky conocido (ClientTokenStoreTest); fuera de CI.
       - name: Tests unitarios
         working-directory: base
         run: ./gradlew :app:testDebugUnitTest :host-android:testDebugUnitTest :extensions:test :api:test :automix:test -PjvmToolchain=21 --no-daemon
       - name: Compilar APK release arm64-v8a
         working-directory: base
-        run: ./gradlew :app:assembleRelease -Pabis=arm64-v8a -PjvmToolchain=21 --no-daemon
+        run: ./gradlew :app:assembleRelease -Pabis=arm64-v8a -PappVersionName="$VERSION" -PappVersionCode="$CODE" -PjvmToolchain=21 --no-daemon
       - name: Nombrar APK
         run: |
-          VERSION=$(grep -oE '"3\.[0-9]+\.[0-9]+[^"]*"' base/app/build.gradle.kts | head -1 | tr -d '"')
           APK=$(find base/app/build/outputs/apk/release -name '*.apk' | head -1)
           mkdir -p dist
           cp "$APK" "dist/Sonet-${VERSION}.apk"
@@ -72,7 +87,6 @@ jobs:
         run: ./gradlew :app:assemblePruebas -Pabis=arm64-v8a -PjvmToolchain=21 --no-daemon
       - name: Nombrar APK Pruebas
         run: |
-          VERSION=$(grep -oE '"3\.[0-9]+\.[0-9]+[^"]*"' base/app/build.gradle.kts | head -1 | tr -d '"')
           APK=$(find base/app/build/outputs/apk/pruebas -name '*.apk' | head -1)
           mkdir -p dist-pruebas
           cp "$APK" "dist-pruebas/Sonet-Pruebas-${VERSION}.apk"
@@ -99,7 +113,6 @@ jobs:
             echo "main ya va en $HEAD; esta corrida no publica."
             exit 0
           fi
-          VERSION=$(grep -oE '"3\.[0-9]+\.[0-9]+[^"]*"' base/app/build.gradle.kts | head -1 | tr -d '"')
           TAG="v${VERSION}"
           NOTES=$(awk '/^## Novedades/{f=1;next} f&&/^## /{exit} f&&/^- /{print}' README.md)
           {
