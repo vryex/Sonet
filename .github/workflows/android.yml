@@ -101,7 +101,7 @@ jobs:
           fi
           VERSION=$(grep -oE '"3\.[0-9]+\.[0-9]+[^"]*"' base/app/build.gradle.kts | head -1 | tr -d '"')
           TAG="v${VERSION}"
-          NOTES=$(awk '/^## Novedades de /{f=1;next} f&&/^- /{print;exit}' README.md)
+          NOTES=$(awk '/^## Novedades/{f=1;next} f&&/^## /{exit} f&&/^- /{print}' README.md)
           {
             echo "$NOTES"
             echo
