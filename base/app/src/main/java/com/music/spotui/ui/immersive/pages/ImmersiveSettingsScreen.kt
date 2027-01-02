@@ -1288,6 +1288,9 @@ private fun AppPage(navController: NavController, back: () -> Unit) {
                 )
             }
         }
+        immersiveGroup("backup", headerRes = R.string.backup_title, footerRes = R.string.backup_detail) {
+            row { com.music.spotui.ui.components.BackupRows() }
+        }
     }
 }
 

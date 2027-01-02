@@ -5,11 +5,11 @@
 Reproductor de música para Android con tu cuenta de Spotify: sin anuncios,
 saltos ilimitados y descargas para escuchar sin conexión.
 
-**Versión 3.0.1 · Código 30101** · Última actualización: 31 de diciembre de 2026
+**Versión 3.0.2 · Código 30102** · Última actualización: 2 de enero de 2027
 
 ## Novedades
 
-- Corrección de bugs.
+- Respaldo: exporta e importa tus ajustes, historial, temas y playlists en un archivo que guardas donde quieras, con opción automática diaria.
 
 ## Captura
 
@@ -22,6 +22,8 @@ saltos ilimitados y descargas para escuchar sin conexión.
 - **Descargas sin conexión** — escucha sin internet lo que descargues.
 - **Guardar como MP3** — cualquier canción a MP3 con portada y metadatos.
 - **Stories** — fragmentos de 3 a 60 s con onda y asas, sin tocar tu canción ni tu cola.
+- **Respaldo** — tus ajustes, historial, temas y playlists en un archivo que
+  sobrevive a reinstalar, con actualización automática diaria si quieres.
 - **Temas importables** — pack incluido e importa tu propio `theme.json`
   ([`docs/THEMES.md`](docs/THEMES.md)).
 

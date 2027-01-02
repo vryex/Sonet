@@ -45,6 +45,10 @@ class MyspotiApplication : Application() {
                 com.music.spotui.extensions.Extensions.attempts.last().map { "play attempt" to it.summary() }
         }
         prefetch()
+        // The automatic backup, refreshed once a day into the file the user picked.
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
+            runCatching { com.music.spotui.data.SonetBackup.maybeAutoBackup(this@MyspotiApplication) }
+        }
         // New releases of the artists followed, said in a notification (a setting).
         com.music.spotui.data.NewReleaseNotifier.start(this)
         // Solicitudes de amistad de Historias: aviso sin push (beta.77).

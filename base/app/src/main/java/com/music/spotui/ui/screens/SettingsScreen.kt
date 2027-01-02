@@ -548,6 +548,10 @@ fun SettingsScreen(navController: NavController) {
                 Text(stringResource(R.string.diagnostic_export_title), color = AppText, fontSize = 16.sp)
                 Text(stringResource(R.string.diagnostic_export_detail), color = AppMuted, fontSize = 12.sp)
             }
+            Section(R.string.backup_title)
+            Text(stringResource(R.string.backup_detail), color = AppMuted, fontSize = 12.sp,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 4.dp))
+            com.music.spotui.ui.components.BackupRows()
             }
             if (tab == 6) {
             // The Spotify accounts kept on the phone: switch, add, remove; and signing this one out.
